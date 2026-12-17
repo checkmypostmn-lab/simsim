@@ -49,7 +49,7 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px}
 </style>
 <header><div class="w">
 <a class="brand" href="#"><img src="img/logo.svg" alt="">СимСим</a>
-<nav><a href="#une">Үнэ</a><a href="#alham">Яаж авах вэ</a><a href="#asuult">Асуулт</a></nav>
+<nav><a href="#transit">Транзит багц</a><a href="#une">Үнэ</a><a href="#alham">Яаж авах вэ</a><a href="#asuult">Асуулт</a></nav>
 <a class="btn" href="https://m.me/1533797819818314">Захиалах</a>
 </div></header>
 
@@ -84,6 +84,38 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px}
 <div class="fact"><b>Очмогц эхэлнэ</b><span>Хугацаа тухайн улсад холбогдсон өдрөөс тоологдоно</span></div>
 </div></div>
 </div>
+
+<style>
+#transit .two{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin:26px 0}
+#transit .card{background:var(--raised);border-radius:var(--r);padding:22px 24px;box-shadow:0 2px 0 var(--line)}
+#transit .card.a{background:var(--note)}
+#transit .card b{display:block;font:900 22px/28px var(--round);margin-bottom:6px}
+#transit .card span{color:var(--muted);font-size:16px;line-height:24px}
+#transit .plus{display:grid;place-items:center;font:900 34px var(--round);color:var(--action)}
+.bund{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.bund div{background:var(--raised);border-radius:var(--r);padding:18px 22px;box-shadow:0 2px 0 var(--line)}
+.bund b{display:block;font:900 20px/26px var(--round)}
+.bund i{font-style:normal;display:block;font:900 26px/32px var(--round);color:var(--action);margin-top:4px}
+.bund small{color:var(--muted);font-size:14px}
+@media (max-width:767px){#transit .two{grid-template-columns:1fr}#transit .plus{font-size:28px}}
+</style>
+<section id="transit"><div class="w">
+<h2>Хятадаар дамжиж явах уу? <span class="hl">Транзит багц</span></h2>
+<p class="lead">Ихэнх хүн Хятад, Хонконгоор дамжиж нисдэг. Очихдоо ч, буцахдаа ч интернэттэй байхын тулд хоёр eSIM-ийг хамт өгнө.</p>
+<div class="two">
+<div class="card a"><b>Транзит eSIM</b><span>Хятад, Хонконг, Макао. 3GB, 30 хоног. Очих, буцах хоёр замдаа нэг eSIM-ээ ашиглана. VPN хэрэггүй.</span></div>
+<div class="plus" aria-hidden="true">+</div>
+<div class="card"><b>Очих улсын eSIM</b><span>10GB, 30 хоног. Газардмагц л ажиллаж эхэлнэ.</span></div>
+</div>
+<div class="bund">
+<div><b>Тайланд</b><i>36,900₮</i><small>Тусад нь авахаас 9,900₮ хямд</small></div>
+<div><b>Солонгос</b><i>36,900₮</i><small>Транзит + 10GB</small></div>
+<div><b>Сингапур</b><i>36,900₮</i><small>Транзит + 10GB</small></div>
+<div><b>Малайз</b><i>36,900₮</i><small>Транзит + 10GB</small></div>
+<div><b>Япон</b><i>41,900₮</i><small>Транзит + 10GB</small></div>
+</div>
+<p class="note">Хоёр eSIM-ээ явахаасаа өмнө суулгана. Аль аль нь тухайн газарт анх холбогдсон өдрөөс л хугацаа нь эхэлнэ. Өөр улс руу явах бол бичээрэй.</p>
+</div></section>
 
 <style>
 #une{background:var(--sunken)}
