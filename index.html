@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>СимСим онгой — аяллын eSIM</title>
+<meta name="description" content="Хятад, Хонконг, Тайландад зориулсан аяллын eSIM. Хятадад VPN хэрэггүй, дата нэмж авах боломжтой. QR кодыг Messenger-ээр шууд илгээнэ.">
+<meta property="og:title" content="СимСим онгой — аяллын eSIM">
+<meta property="og:description" content="QR уншуулаад л интернэттэй. Хятадад VPN хэрэггүй.">
+<meta property="og:image" content="img/cover.jpg">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--surface:#fbfaf7;--raised:#fff;--sunken:#f1eee8;--ink:#1c1f24;--muted:#545b66;--line:#e4dfd5;--action:#0f6b5c;--action-hover:#0b5246;--on-action:#fff;--highlight:#fff1c2;--note:#e6f0ef;--amber:#f5b83d;--focus:#c2410c;
+--sans:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--round:"Nunito","Noto Sans",system-ui,sans-serif;--r:28px}
+[data-theme=dark]{--surface:#15171a;--raised:#1d2024;--sunken:#101214;--ink:#eceae5;--muted:#a9adb4;--line:#33373d;--action:#5cc4ae;--action-hover:#7dd3c0;--on-action:#0b1f1b;--highlight:#4a3d12;--note:#12302b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--surface);color:var(--ink);font:18px/29px var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--round);font-weight:900;margin:0;letter-spacing:-.3px}
+h1{font-size:44px;line-height:50px}h2{font-size:32px;line-height:38px}h3{font-size:22px;line-height:28px}
+p{margin:0}
+a{color:var(--action)}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--action);color:var(--on-action);font:600 17px/24px var(--sans);text-decoration:none;transition:background .12s}
+.btn:hover{background:var(--action-hover)}
+.btn.sec{background:transparent;color:var(--action);box-shadow:inset 0 0 0 2px var(--action)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.hl{background:var(--highlight);border-radius:999px;padding:0 .3em}
+section{padding:56px 0}
+.lead{font-size:20px;line-height:32px;color:var(--muted);max-width:60ch}
+@media (max-width:767px){body{font-size:17px;line-height:27px}h1{font-size:34px;line-height:40px}h2{font-size:26px;line-height:32px}.lead{font-size:18px;line-height:28px}section{padding:40px 0}.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:900 22px var(--round)}
+.brand img{width:40px;height:40px}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+nav a:hover{color:var(--action)}
+header .btn{min-height:44px;padding:0 20px;font-size:16px}
+@media (max-width:767px){nav{display:none}header .btn{width:auto;margin-left:auto}}
+</style>
+<header><div class="w">
+<a class="brand" href="#"><img src="img/logo.svg" alt="">СимСим</a>
+<nav><a href="#une">Үнэ</a><a href="#alham">Яаж авах вэ</a><a href="#asuult">Асуулт</a></nav>
+<a class="btn" href="https://m.me/1533797819818314">Захиалах</a>
+</div></header>
+
+<style>
+.hero{padding:64px 0 48px;position:relative;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero h1{font-size:56px;line-height:60px;margin-bottom:18px}
+.hero .lead{margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.blob{background:var(--note);border-radius:58% 42% 55% 45%/50% 60% 40% 50%;aspect-ratio:1;display:grid;place-items:center;position:relative}
+.blob img{width:68%}
+.blob::after{content:"";position:absolute;width:28%;aspect-ratio:1;background:var(--highlight);border-radius:50% 45% 55% 50%;left:-4%;bottom:2%}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.fact{background:var(--raised);border-radius:var(--r);padding:18px 20px;box-shadow:0 2px 0 var(--line)}
+.fact b{display:block;font:900 20px/26px var(--round);color:var(--action);margin-bottom:4px}
+.fact span{font-size:15px;line-height:22px;color:var(--muted)}
+@media (max-width:900px){.hero .top{grid-template-columns:1fr}.blob{width:62%;margin:0 auto;order:-1}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.hero{padding:32px 0}.hero h1{font-size:38px;line-height:44px}.blob{width:56%}}
+</style>
+<div class="hero"><div class="w top">
+<div>
+<h1>Сим сим, <span class="hl">онгой!</span><br>Аяллын eSIM</h1>
+<p class="lead">Гадаадад очмогц интернэттэй байна. QR кодыг Messenger-ээр илгээнэ, та утсандаа 2 минутад суулгана.</p>
+<div class="cta"><a class="btn" href="https://m.me/1533797819818314">Messenger-ээр захиалах</a><a class="btn sec" href="#une">Үнэ харах</a></div>
+</div>
+<div class="blob"><img src="img/logo.svg" alt="СимСим лого: ид шидийн хаалга ба интернэтийн дохио"></div>
+</div>
+<div class="w"><div class="facts">
+<div class="fact"><b>VPN хэрэггүй</b><span>Хятадад Facebook, Google шууд ажиллана</span></div>
+<div class="fact"><b>Дата нэмж авна</b><span>Дуусвал шинэ QR хэрэггүй</span></div>
+<div class="fact"><b>Messenger-ээр</b><span>QR болон заавар шууд очно</span></div>
+<div class="fact"><b>30 хоног</b><span>Ихэнх багцын хугацаа</span></div>
+</div></div>
+</div>
+
+<style>
+#une{background:var(--sunken)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px}
+.tab{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--raised);color:var(--ink);font:600 16px var(--sans);cursor:pointer;box-shadow:inset 0 0 0 2px var(--line)}
+.tab[aria-selected=true]{background:var(--action);color:var(--on-action);box-shadow:none}
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.plan{background:var(--raised);border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 var(--line)}
+.plan .gb{font:900 34px/38px var(--round)}
+.plan .d{color:var(--muted);font-size:16px}
+.plan .p{font:900 26px/32px var(--round);color:var(--action);margin-top:6px}
+.plan.best{background:var(--note)}
+.plan .tag{align-self:flex-start;background:var(--highlight);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600}
+.note{margin-top:20px;color:var(--muted);font-size:15px;line-height:22px}
+</style>
+<section id="une"><div class="w">
+<h2>Үнэ</h2>
+<p class="lead">Улсаа сонгоно уу. Багцын хугацаа тухайн улсад анх холбогдсон өдрөөс эхэлнэ.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="plans" id="plans"></div>
+<p class="note" id="pnote"></p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px;counter-reset:s;list-style:none;padding:0}
+.steps li{background:var(--raised);border-radius:var(--r);padding:22px;box-shadow:0 2px 0 var(--line);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--highlight);font:900 22px var(--round);margin-bottom:12px}
+.steps b{display:block;font-family:var(--round);font-weight:900;font-size:20px;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:16px;line-height:24px}
+.callout{margin-top:26px;background:var(--note);border-radius:var(--r);padding:22px 26px;max-width:760px}
+.callout b{font-family:var(--round);font-weight:900}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section id="alham"><div class="w">
+<h2>Яаж авах вэ</h2>
+<p class="lead">4 алхам. Ихэнх хүн 5 минутад дуусгадаг.</p>
+<ol class="steps">
+<li><b>Багцаа сонгоно</b><span>Улс, хэдэн GB, хэдэн хоног хэрэгтэйгээ Messenger-ээр бичнэ.</span></li>
+<li><b>Төлбөрөө шилжүүлнэ</b><span>Бид дансны мэдээллийг илгээнэ. Гүйлгээний утгад Facebook нэрээ бичнэ.</span></li>
+<li><b>QR код авна</b><span>Төлбөр баталгаажмагц QR болон суулгах заавар Messenger-ээр очно.</span></li>
+<li><b>Утсандаа суулгана</b><span>Явахаасаа өмнө Wi-Fi-тай газар суулгана. Очоод eSIM-ээ асаахад л болно.</span></li>
+</ol>
+<div class="callout"><b>Утас тань eSIM дэмждэг үү?</b> Залгах хэсэгт <b>*#06#</b> гэж бичээд EID гэсэн дугаар гарвал дэмждэг. iPhone XS болон түүнээс хойшхи загварууд дэмждэг.</div>
+</div></section>
+
+<style>
+#asuult{background:var(--sunken)}
+.faq{max-width:760px;margin-top:22px;display:grid;gap:12px}
+details{background:var(--raised);border-radius:22px;padding:0 24px;box-shadow:0 2px 0 var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:900 24px/1 var(--round);color:var(--action)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 20px;color:var(--muted)}
+</style>
+<section id="asuult"><div class="w">
+<h2>Түгээмэл асуулт</h2>
+<div class="faq">
+<details><summary>Хятадад VPN хэрэгтэй юу?</summary><p>Хэрэггүй. Манай Хятадын багцууд интернэтийг Хонконгоор дамжуулдаг тул Facebook, Messenger, Google, Instagram шууд ажиллана.</p></details>
+<details><summary>Дата дуусвал яах вэ?</summary><p>Messenger-ээр бичээрэй. Одоо байгаа eSIM дээр тань нэмэлт дата цэнэглэнэ. Шинэ QR суулгах шаардлагагүй.</p></details>
+<details><summary>Хэзээ суулгах вэ?</summary><p>Явахаасаа 1–2 өдрийн өмнө Wi-Fi-тай газар суулгана. Хугацаа нь тухайн улсад анх холбогдсон өдрөөс эхэлдэг тул эрт суулгасан ч хугацаа нь хасагдахгүй.</p></details>
+<details><summary>Утасны дугаар маань хэвээр үлдэх үү?</summary><p>Тийм. eSIM зөвхөн интернэт өгнө. Монгол SIM тань утсанд хэвээр байна. Гадаадад Монгол SIM-ийн дата роумингийг унтраахаа мартуузай.</p></details>
+<details><summary>Дуудлага хийж болох уу?</summary><p>Энгийн дуудлага, SMS байхгүй. Messenger, WhatsApp, Viber-ээр интернэтээр ярих боломжтой.</p></details>
+<details><summary>Hotspot хийж болох уу?</summary><p>Ихэнх багцад болно. Гэр бүлээрээ нэг eSIM хуваалцах бол захиалахдаа хэлээрэй, тохирох багцыг санал болгоно.</p></details>
+</div>
+</div></section>
+
+<style>
+.end{padding:64px 0;text-align:center}
+.end h2{margin-bottom:12px}.end .lead{margin:0 auto 26px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:15px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section class="end"><div class="w">
+<h2>Аялалдаа бэлэн үү?</h2>
+<p class="lead">Хаашаа, хэдэн хоног явахаа бичээрэй. Тохирох багцыг санал болгоно.</p>
+<a class="btn" href="https://m.me/1533797819818314">Messenger-ээр захиалах</a>
+</div></section>
+<footer><div class="w"><span>СимСим онгой · Аяллын eSIM</span><a href="https://www.facebook.com/profile.php?id=61597322926784">Facebook хуудас</a></div></footer>
+
+<script>
+{
+const D={
+"cnhk":{n:"Хятад + Хонконг + Макао",note:"Нэг eSIM гурван газарт ажиллана. Хонконгоор транзит хийхэд тохиромжтой. VPN хэрэггүй.",p:[["3GB",30,16900,1],["5GB",30,24900],["10GB",30,39900]]},
+"cn":{n:"Хятад",note:"VPN хэрэггүй. Зөвхөн эх газрын Хятадад ажиллана.",p:[["1GB",7,4500],["3GB",15,10900],["3GB",30,12900,1],["5GB",30,17900],["20GB",30,54900]]},
+"th":{n:"Тайланд",note:"AIS, DTAC, TrueMove сүлжээ. 50GB багцын хугацаа суулгасан өдрөөс эхэлнэ.",p:[["5GB",30,19900],["10GB",30,29900,1],["20GB",30,46900],["50GB",10,44900]]}};
+const tabs=document.getElementById('tabs'),plans=document.getElementById('plans'),note=document.getElementById('pnote');
+const f=n=>n.toLocaleString('en-US')+'₮';
+function show(k){
+for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.k===k);
+const c=D[k];
+plans.innerHTML=c.p.map(([g,d,pr,b])=>`<div class="plan${b?' best':''}">${b?'<span class="tag">Их авдаг</span>':''}<span class="gb">${g}</span><span class="d">${d} хоног</span><span class="p">${f(pr)}</span></div>`).join('');
+note.textContent=c.note;
+}
+tabs.innerHTML=Object.entries(D).map(([k,c])=>`<button class="tab" role="tab" data-k="${k}">${c.n}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.k)});
+show('cnhk');
+}
+</script>
+</body>
+</html>
