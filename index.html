@@ -94,7 +94,8 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px}
 #transit .card span{color:var(--muted);font-size:16px;line-height:24px}
 #transit .plus{display:grid;place-items:center;font:900 34px var(--round);color:var(--action)}
 .bund{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.bund div{background:var(--raised);border-radius:var(--r);padding:18px 22px;box-shadow:0 2px 0 var(--line)}
+.bund .buy{text-align:left;border:0;font:inherit;color:inherit;cursor:pointer;background:var(--raised);border-radius:var(--r);padding:18px 22px;box-shadow:0 2px 0 var(--line)}
+.bund .go{display:block;margin-top:10px;font-weight:700;color:var(--action)}
 .bund b{display:block;font:900 20px/26px var(--round)}
 .bund i{font-style:normal;display:block;font:900 26px/32px var(--round);color:var(--action);margin-top:4px}
 .bund small{color:var(--muted);font-size:14px}
@@ -109,11 +110,11 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px}
 <div class="card"><b>Очих улсын eSIM</b><span>10GB, 30 хоног. Газардмагц л ажиллаж эхэлнэ.</span></div>
 </div>
 <div class="bund">
-<div><b>Тайланд</b><i>36,900₮</i><small>Тусад нь авахаас 9,900₮ хямд</small></div>
-<div><b>Солонгос</b><i>36,900₮</i><small>Транзит + 10GB</small></div>
-<div><b>Сингапур</b><i>36,900₮</i><small>Транзит + 10GB</small></div>
-<div><b>Малайз</b><i>36,900₮</i><small>Транзит + 10GB</small></div>
-<div><b>Япон</b><i>41,900₮</i><small>Транзит + 10GB</small></div>
+<button type="button" class="buy" data-b="th"><b>Тайланд</b><i>36,900₮</i><small>Тусад нь авахаас 9,900₮ хямд</small><span class="go">Захиалах</span></button>
+<button type="button" class="buy" data-b="kr"><b>Солонгос</b><i>36,900₮</i><small>Транзит + 10GB</small><span class="go">Захиалах</span></button>
+<button type="button" class="buy" data-b="sg"><b>Сингапур</b><i>36,900₮</i><small>Транзит + 10GB</small><span class="go">Захиалах</span></button>
+<button type="button" class="buy" data-b="my"><b>Малайз</b><i>36,900₮</i><small>Транзит + 10GB</small><span class="go">Захиалах</span></button>
+<button type="button" class="buy" data-b="jp"><b>Япон</b><i>41,900₮</i><small>Транзит + 10GB</small><span class="go">Захиалах</span></button>
 </div>
 <p class="note">Хоёр eSIM-ээ явахаасаа өмнө суулгана. Аль аль нь тухайн газарт анх холбогдсон өдрөөс л хугацаа нь эхэлнэ. Өөр улс руу явах бол бичээрэй.</p>
 </div></section>
@@ -124,10 +125,11 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px}
 .tab{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--raised);color:var(--ink);font:600 16px var(--sans);cursor:pointer;box-shadow:inset 0 0 0 2px var(--line)}
 .tab[aria-selected=true]{background:var(--action);color:var(--on-action);box-shadow:none}
 .plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.plan{background:var(--raised);border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 var(--line)}
+.plan{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--raised);border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 var(--line)}
 .plan .gb{font:900 34px/38px var(--round)}
 .plan .d{color:var(--muted);font-size:16px}
 .plan .p{font:900 26px/32px var(--round);color:var(--action);margin-top:6px}
+.plan .go{font-weight:700;color:var(--action);margin-top:4px}
 .plan.best{background:var(--note)}
 .plan .tag{align-self:flex-start;background:var(--highlight);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600}
 .note{margin-top:20px;color:var(--muted);font-size:15px;line-height:22px}
@@ -204,21 +206,128 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 {
 const D={
-"cnhk":{n:"Хятад + Хонконг + Макао",note:"Нэг eSIM гурван газарт ажиллана. Хонконгоор транзит хийхэд тохиромжтой. VPN хэрэггүй.",p:[["3GB",30,16900,1],["5GB",30,24900],["10GB",30,39900]]},
-"cn":{n:"Хятад",note:"VPN хэрэггүй. Зөвхөн эх газрын Хятадад ажиллана.",p:[["1GB",7,4500],["3GB",15,10900],["3GB",30,12900,1],["5GB",30,17900],["20GB",30,54900]]},
-"th":{n:"Тайланд",note:"AIS, DTAC, TrueMove сүлжээ. 50GB багцын хугацаа суулгасан өдрөөс эхэлнэ.",p:[["5GB",30,19900],["10GB",30,29900,1],["20GB",30,46900],["50GB",10,44900]]}};
+"cnhk":{loc:"CN,HK,MO",n:"Хятад + Хонконг + Макао",note:"Нэг eSIM гурван газарт ажиллана. Хонконгоор транзит хийхэд тохиромжтой. VPN хэрэггүй.",p:[["3GB",30,16900,1],["5GB",30,24900],["10GB",30,39900]]},
+"cn":{loc:"CN",n:"Хятад",note:"VPN хэрэггүй. Зөвхөн эх газрын Хятадад ажиллана.",p:[["1GB",7,4500],["3GB",15,10900],["3GB",30,12900,1],["5GB",30,17900],["20GB",30,54900]]},
+"th":{loc:"TH",n:"Тайланд",note:"AIS, DTAC, TrueMove сүлжээ. 50GB багцын хугацаа суулгасан өдрөөс эхэлнэ.",p:[["5GB",30,19900],["10GB",30,29900,1],["20GB",30,46900],["50GB",10,44900]]}};
 const tabs=document.getElementById('tabs'),plans=document.getElementById('plans'),note=document.getElementById('pnote');
 const f=n=>n.toLocaleString('en-US')+'₮';
 function show(k){
 for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.k===k);
 const c=D[k];
-plans.innerHTML=c.p.map(([g,d,pr,b])=>`<div class="plan${b?' best':''}">${b?'<span class="tag">Их авдаг</span>':''}<span class="gb">${g}</span><span class="d">${d} хоног</span><span class="p">${f(pr)}</span></div>`).join('');
+plans.innerHTML=c.p.map(([g,d,pr,b],i)=>`<button type="button" class="plan${b?' best':''}" data-k="${k}" data-i="${i}">${b?'<span class="tag">Их авдаг</span>':''}<span class="gb">${g}</span><span class="d">${d} хоног</span><span class="p">${f(pr)}</span><span class="go">Захиалах</span></button>`).join('');
 note.textContent=c.note;
 }
 tabs.innerHTML=Object.entries(D).map(([k,c])=>`<button class="tab" role="tab" data-k="${k}">${c.n}</button>`).join('');
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.k)});
 show('cnhk');
+window.SS_D=D;
 }
 </script>
+<style>
+dialog.od{border:0;border-radius:26px;padding:0;max-width:460px;width:calc(100% - 24px);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog.od::backdrop{background:rgba(28,31,36,.45)}
+.od .in{padding:24px}
+.od h3{font:900 24px/30px var(--round);margin:0 0 6px}
+.od .sum{background:var(--note);border-radius:16px;padding:12px 16px;margin:12px 0}
+.od .sum b{font:900 22px var(--round);color:var(--action)}
+.od label{display:block;font-weight:600;margin:14px 0 6px}
+.od input[type=text],.od input[type=tel]{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff}
+.od .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;line-height:22px}
+.od .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.od .btn{flex:1;text-align:center;border:0;cursor:pointer;font:inherit}
+.od .x{background:transparent;color:var(--muted);border:2px solid var(--line)}
+.od ol{padding-left:20px;margin:10px 0}
+.od .qr{display:block;margin:10px auto;width:220px;height:220px}
+.od .err{color:#a8321e;margin-top:10px}
+#ordbox{background:var(--raised);border-radius:26px;padding:24px;margin:0 0 20px;box-shadow:0 2px 0 var(--line)}
+#ordbox .es{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+#ordbox img{width:220px;height:220px;display:block;margin:10px 0}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--action)}
+</style>
+<dialog class="od" id="od"><div class="in" id="odin"></div></dialog>
+<script>
+{
+const GS="https://script.google.com/macros/s/AKfycbwUML0QL_ioB1rogG1P9w-USui5-_xG8cvKplQ9eFCK7lmxdO-KzzC8V7UAV9KEISx4/exec";
+const MSG="https://m.me/1533797819818314";
+const QPAY="img/qpay.png";
+const TR={label:"Хятад, Хонконг, Макао 3GB 30 хоног",role:"Транзит eSIM: Хятад, Хонконг, Макао (замдаа)",loc:"CN,HK,MO",gb:3,days:30};
+const BUND={th:["Тайланд","TH",36900],kr:["Солонгос","KR",36900],sg:["Сингапур","SG",36900],my:["Малайз","MY",36900],jp:["Япон","JP",41900]};
+const f=n=>n.toLocaleString("en-US")+"₮";
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dlg=document.getElementById("od"),box=document.getElementById("odin");
+function jsonp(params){return new Promise((res,rej)=>{const cb="cb"+Math.random().toString(36).slice(2);const s=document.createElement("script");
+  const t=setTimeout(()=>{delete window[cb];s.remove();rej(new Error("timeout"))},25000);
+  window[cb]=d=>{clearTimeout(t);delete window[cb];s.remove();res(d)};
+  s.onerror=()=>{clearTimeout(t);delete window[cb];rej(new Error("net"))};
+  s.src=GS+"?"+new URLSearchParams({...params,cb});document.body.appendChild(s);});}
+function open(o){
+  box.innerHTML=`<h3>Захиалах</h3><div class="sum">${esc(o.plan)}<br><b>${f(o.price)}</b></div>
+  <label for="onm">Нэр</label><input id="onm" type="text" autocomplete="name" maxlength="60">
+  <label for="oph">Утасны дугаар</label><input id="oph" type="tel" inputmode="numeric" maxlength="8" placeholder="99112233">
+  <label class="chk"><input type="checkbox" id="ock"> Утас маань eSIM дэмждэг (*#06# залгахад EID гарч ирдэг)</label>
+  <div class="err" id="oer" hidden></div>
+  <div class="row"><button class="btn x" type="button" id="ocl">Болих</button><button class="btn" type="button" id="ogo">Үргэлжлүүлэх</button></div>`;
+  dlg.showModal();
+  document.getElementById("ocl").onclick=()=>dlg.close();
+  document.getElementById("ogo").onclick=async()=>{
+    const ph=document.getElementById("oph").value.replace(/\D/g,""),nm=document.getElementById("onm").value.trim(),er=document.getElementById("oer");
+    if(ph.length!==8){er.textContent="8 оронтой утасны дугаараа бичнэ үү.";er.hidden=false;return}
+    if(!document.getElementById("ock").checked){er.textContent="Утас тань eSIM дэмждэг эсэхийг шалгаад чагтална уу.";er.hidden=false;return}
+    const b=document.getElementById("ogo");b.disabled=true;b.textContent="Түр хүлээнэ үү…";
+    try{const r=await jsonp({a:"order",name:nm,phone:ph,plan:o.plan,price:o.price,dest:o.dest||"",specs:JSON.stringify(o.specs)});
+      if(!r.ok)throw new Error(r.error);
+      try{localStorage.setItem("ss_order",r.id)}catch(_){}
+      pay(o,ph,r.id);
+    }catch(e){er.textContent="Захиалга илгээгдсэнгүй. Дахин оролдох эсвэл Messenger-ээр бичнэ үү.";er.hidden=false;b.disabled=false;b.textContent="Үргэлжлүүлэх"}
+  };
+}
+function pay(o,ph,id){
+  const link=location.origin+location.pathname+"?o="+id;
+  box.innerHTML=`<h3>Төлбөрөө төлнө үү</h3><div class="sum">${esc(o.plan)}<br><b>${f(o.price)}</b></div>
+  <img class="qr" src="${QPAY}" alt="QPay QR" width="220" height="220">
+  <ol><li>Банкныхаа аппаар QR-ийг уншуулна.</li><li>Дүн дээр <b>${f(o.price)}</b> гэж бичнэ.</li><li>Гүйлгээний утга дээр <b>${esc(ph)}</b> гэж бичнэ.</li></ol>
+  <p>Төлбөр орж ирмэгц eSIM-ийн QR код тань <b>энэ холбоос дээр</b> гарч ирнэ. Холбоосоо хадгалаарай:</p>
+  <p><a href="${esc(link)}">${esc(link)}</a></p>
+  <div class="row"><a class="btn x" href="${MSG}">Messenger-ээр асуух</a><a class="btn" href="${esc(link)}">Захиалгаа харах</a></div>`;
+}
+document.addEventListener("click",e=>{
+  const p=e.target.closest(".plan[data-k]");
+  if(p){const c=window.SS_D[p.dataset.k],[g,d,pr]=c.p[+p.dataset.i],gb=parseFloat(g);
+    const label=c.n+" "+g+" "+d+" хоног";open({plan:label,price:pr,specs:[{label,role:label,loc:c.loc,gb,days:d}]});return}
+  const b=e.target.closest(".buy[data-b]");
+  if(b){const [n,loc,pr]=BUND[b.dataset.b];
+    open({plan:"Транзит багц: Хятадаар дамжиж "+n,price:pr,dest:n,specs:[TR,{label:n+" 10GB 30 хоног",role:n+" eSIM (очих улсдаа)",loc,gb:10,days:30}]})}
+});
+async function status(id){
+  const sec=document.createElement("section");sec.className="w";sec.style.marginTop="20px";sec.innerHTML='<div id="ordbox">Захиалгаа ачаалж байна…</div>';
+  document.querySelector("main,body").insertBefore(sec,document.querySelector("section")||null);
+  const el=document.getElementById("ordbox");
+  async function load(){
+    try{const r=await jsonp({o:id});
+      if(!r.ok){el.textContent="Захиалга олдсонгүй.";return true}
+      if(r.status==="cancelled"){el.innerHTML=`<h2>Захиалга цуцлагдсан</h2><p>Асуух зүйл байвал <a href="${MSG}">Messenger-ээр</a> бичээрэй.</p>`;return true}
+      if(r.status!=="sent"){el.innerHTML=`<h2>Төлбөр хүлээж байна</h2><p>${esc(r.plan)} · <b>${f(r.price)}</b></p>
+        <img src="${QPAY}" alt="QPay QR" width="220" height="220"><p>Гүйлгээний утга дээр <b>${esc(r.phone)}</b> гэж бичнэ үү. Төлбөр орж ирмэгц eSIM-ийн QR код энд гарч ирнэ. Энэ хуудас өөрөө шинэчлэгдэнэ.</p>`;return false}
+      el.innerHTML=`<h2>Таны eSIM бэлэн боллоо!</h2><p>${esc(r.plan)}</p>
+        <p><b>Одоо, Wi-Fi-тай газар суулгаарай.</b> Суулгахад хугацаа эхлэхгүй, тухайн улсад анх холбогдсон өдрөөс эхэлнэ. Тохиргоо → Cellular/Mobile data → Add eSIM → QR уншуулна. QR-ийг өөр утсаар уншуулах эсвэл доорх холбоосыг утсан дээрээ нээнэ. Суулгасан eSIM-ээ устгаж болохгүй.</p>`+
+        r.esims.map(x=>{const u=x.usage;let us="";
+          if(u&&u.total){const tot=u.total/1073741824,used=u.used/1073741824,pc=Math.min(100,Math.round(used/tot*100));
+            us=`<p>Хэрэглээ: <b>${used.toFixed(2)} / ${tot.toFixed(0)} GB</b> (${pc}%)</p><div class="bar"><i style="width:${pc}%"></i></div>`+(u.exp?`<p>Дуусах хугацаа: ${esc(String(u.exp).slice(0,10))}</p>`:"")}
+          const link=/^https:\/\//.test(x.link||"")?`<p><a href="${esc(x.link)}">Утсан дээрээ суулгах холбоос</a></p>`:"";
+          const qr=/^https:\/\//.test(x.qr||"")?`<img src="${esc(x.qr)}" alt="eSIM QR">`:"";
+          return `<div class="es"><h3>${esc(x.role)}</h3>${qr}${link}${us}</div>`}).join("")+
+        `<p class="note">Дата нэмж авах бол <a href="${MSG}">Messenger-ээр</a> бичээрэй. Энэ хуудсаа хадгалбал хэрэглээгээ хүссэн үедээ харна.</p>`;
+      return true;
+    }catch(e){el.textContent="Түр ачаалж чадсангүй. Хэсэг хүлээгээд хуудсаа шинэчилнэ үү.";return false}
+  }
+  if(!(await load())){const t=setInterval(async()=>{if(await load())clearInterval(t)},20000)}
+  sec.scrollIntoView();
+}
+const id=new URLSearchParams(location.search).get("o");
+if(id&&/^[0-9a-f]{8,20}$/.test(id))status(id);
+}
+</script>
+
 </body>
 </html>
