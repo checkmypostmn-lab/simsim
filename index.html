@@ -293,11 +293,7 @@ const BUND={th:["Тайланд","TH",36900],kr:["Солонгос","KR",36900],
 const f=n=>n.toLocaleString("en-US")+"₮";
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dlg=document.getElementById("od"),box=document.getElementById("odin");
-function jsonp(params){return new Promise((res,rej)=>{const cb="cb"+Math.random().toString(36).slice(2);const s=document.createElement("script");
-  const t=setTimeout(()=>{delete window[cb];s.remove();rej(new Error("timeout"))},25000);
-  window[cb]=d=>{clearTimeout(t);delete window[cb];s.remove();res(d)};
-  s.onerror=()=>{clearTimeout(t);delete window[cb];rej(new Error("net"))};
-  s.src=GS+"?"+new URLSearchParams({...params,cb});document.body.appendChild(s);});}
+function jsonp(params){return fetch(GS+"?"+new URLSearchParams(params),{credentials:"omit"}).then(r=>r.json());}
 window.SS_open=o=>open(o);
 function open(o){
   box.innerHTML=`<h3>Захиалах</h3><div class="sum">${esc(o.plan)}<br><b>${f(o.price)}</b></div>
@@ -371,10 +367,7 @@ if(id&&/^[0-9a-f]{8,20}$/.test(id))status(id);
 {
 const GS="https://script.google.com/macros/s/AKfycbwUML0QL_ioB1rogG1P9w-USui5-_xG8cvKplQ9eFCK7lmxdO-KzzC8V7UAV9KEISx4/exec";
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function jp(params){return new Promise((res,rej)=>{const cb="u"+Math.random().toString(36).slice(2);const s=document.createElement("script");
- const t=setTimeout(()=>{delete window[cb];s.remove();rej(new Error("timeout"))},25000);
- window[cb]=d=>{clearTimeout(t);delete window[cb];s.remove();res(d)};s.onerror=()=>{clearTimeout(t);delete window[cb];rej(new Error("net"))};
- s.src=GS+"?"+new URLSearchParams({...params,cb});document.body.appendChild(s)})}
+function jp(params){return fetch(GS+"?"+new URLSearchParams(params),{credentials:"omit"}).then(r=>r.json())}
 const out=document.getElementById("uout"),inp=document.getElementById("ukey");
 function keyOf(v){v=String(v||"").trim();const m=v.match(/[?&]k=([0-9A-Za-z]+)/);return (m?m[1]:v).replace(/[^0-9A-Za-z]/g,"")}
 async function check(k){
@@ -417,6 +410,22 @@ function draw(){
          {label:name()+" "+st.g+"GB 30 хоног",role:name()+" eSIM (очих улсдаа)",loc:st.d,gb:+st.g,days:30}]});
 }
 draw();
+}
+</script>
+<script>
+{
+const q=new URLSearchParams(location.search),act=q.get("approve")?"approve":q.get("cancel")?"cancel":null;
+if(act){
+ const id=q.get(act),sig=q.get("s")||"";
+ const GS="https://script.google.com/macros/s/AKfycbwUML0QL_ioB1rogG1P9w-USui5-_xG8cvKplQ9eFCK7lmxdO-KzzC8V7UAV9KEISx4/exec";
+ const box=document.createElement("div");box.style.cssText="position:fixed;inset:0;z-index:100;background:var(--surface);display:grid;place-items:center;padding:24px";
+ box.innerHTML='<div style="max-width:440px;width:100%;background:var(--raised);border-radius:26px;padding:28px;box-shadow:0 2px 0 var(--line)"><h2 id="ah" style="margin:0 0 8px">'+(act==="approve"?"eSIM илгээж байна…":"Цуцалж байна…")+'</h2><p id="am" class="hint">'+(act==="approve"?"30–60 секунд болно. Хуудсаа хаалгүй хүлээнэ үү.":"")+'</p></div>';
+ document.body.appendChild(box);
+ fetch(GS+"?"+new URLSearchParams({a:act,id,s:sig,fmt:"json"}),{credentials:"omit"}).then(r=>r.json()).then(r=>{
+   document.getElementById("ah").textContent=r.title||(r.ok?"Болсон":"Алдаа");
+   document.getElementById("am").innerHTML=(r.msg||"").replace(/<(?!br>)[^>]*>/g,"");
+ }).catch(()=>{document.getElementById("ah").textContent="Холболт тасарлаа";document.getElementById("am").textContent="Хэсэг хүлээгээд имэйлийн товчийг дахин дарна уу. Давхар илгээгдэхгүй.";});
+}
 }
 </script>
 </body>
