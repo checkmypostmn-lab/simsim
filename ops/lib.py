@@ -98,7 +98,7 @@ def site_cancel(id): return gs("status", id=id, status="cancelled")
 def orders(): return [o for o in gs("list", all=True)["orders"] if o.get("status") == "sent"][:60]
 def site_orders(): return gs("list")["orders"]
 def balance(): return gs("balance")
-def save_code(code): return gs("setup", ac=code)
+def save_code(code, sk=""): return gs("setup", ac=code, sk=sk)
 def catalog(): return gs("catalog")
 def topups(iccid): return gs("topups", iccid=iccid)
 def topup(tran, iccid, code, psid, label):
