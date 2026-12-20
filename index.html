@@ -38,6 +38,13 @@ section{padding:56px 0}
 .lead{font-size:20px;line-height:32px;color:var(--muted);max-width:60ch}
 @media (max-width:767px){body{font-size:17px;line-height:27px}h1{font-size:34px;line-height:40px}h2{font-size:26px;line-height:32px}.lead{font-size:18px;line-height:28px}section{padding:40px 0}.btn{width:100%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#uldegdel .usebox{background:var(--raised);border-radius:var(--r);padding:24px;box-shadow:0 2px 0 var(--line);margin-top:18px}
+#uldegdel label{display:block;font-weight:600;margin-bottom:8px}
+.userow{display:flex;gap:10px}.userow input{flex:1;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:#1c1f24}
+.hint{color:var(--muted);font-size:15px;line-height:22px;margin:12px 0 0}
+.ucard{margin-top:18px}.ucard .big{font:900 34px/40px var(--round);color:var(--action)}
+.ubar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}.ubar i{display:block;height:100%;background:var(--action)}
+@media (max-width:767px){.userow{flex-direction:column}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "СимСим онгой", "alternateName": ["SimSim ongoi", "СимСим Esim"], "url": "https://checkmypostmn-lab.github.io/simsim/", "logo": "https://checkmypostmn-lab.github.io/simsim/img/logo.svg", "sameAs": ["https://www.facebook.com/profile.php?id=61597322926784"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Транзит eSIM багц: Хятадаар дамжиж Тайланд", "description": "Хятад, Хонконг, Макао 3GB + Тайланд 10GB, 30 хоног. VPN хэрэггүй.", "brand": {"@type": "Brand", "name": "СимСим онгой"}, "offers": {"@type": "Offer", "price": "36900", "priceCurrency": "MNT", "availability": "https://schema.org/InStock", "url": "https://checkmypostmn-lab.github.io/simsim/"}}</script>
@@ -58,7 +65,7 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px}
 </style>
 <header><div class="w">
 <a class="brand" href="#"><img src="img/logo.svg" alt="">СимСим</a>
-<nav><a href="#transit">Транзит багц</a><a href="#une">Үнэ</a><a href="#alham">Яаж авах вэ</a><a href="#asuult">Асуулт</a></nav>
+<nav><a href="#transit">Транзит багц</a><a href="#une">Үнэ</a><a href="#alham">Яаж авах вэ</a><a href="#uldegdel">Үлдэгдэл</a><a href="#asuult">Асуулт</a></nav>
 <a class="btn" href="https://m.me/1533797819818314">Захиалах</a>
 </div></header>
 
@@ -88,7 +95,7 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px}
 </div>
 <div class="w"><div class="facts">
 <div class="fact"><b>VPN хэрэггүй</b><span>Facebook, Google, Instagram хаана ч шууд ажиллана</span></div>
-<div class="fact"><b>Хамгийн хямд үнэ</b><span>Бөөний нийлүүлэгчээс шууд, зуучлалгүй</span></div>
+<div class="fact"><b>Роумингаас 2 дахин хямд</b><span>Гэрийнхээ датанаас үнэтэй ч роумингаас хамаагүй хямд</span></div>
 <div class="fact"><b>Дата нэмж авна</b><span>Дуусвал шинэ QR хэрэггүй</span></div>
 <div class="fact"><b>Messenger-ээр</b><span>QR болон заавар шууд очно</span></div>
 <div class="fact"><b>Очмогц эхэлнэ</b><span>Хугацаа тухайн улсад холбогдсон өдрөөс тоологдоно</span></div>
@@ -185,11 +192,24 @@ summary::after{content:"+";font:900 24px/1 var(--round);color:var(--action)}
 details[open] summary::after{content:"−"}
 details p{padding:0 0 20px;color:var(--muted)}
 </style>
+<section id="uldegdel"><div class="w">
+<h2>Датаны үлдэгдлээ шалгах</h2>
+<p class="lead">eSIM-ээ илгээхэд бид таньд хувийн холбоос өгдөг. Түүнийг нээхэд хэдэн GB хэрэглэсэн, хэзээ дуусах нь шууд харагдана.</p>
+<div class="usebox">
+<label for="ukey">Холбоос эсвэл ICCID дугаараа оруулна уу</label>
+<div class="userow"><input id="ukey" type="text" inputmode="text" autocomplete="off" placeholder="8985…"><button type="button" class="btn" id="ugo">Шалгах</button></div>
+<p class="hint">ICCID олох: iPhone дээр Тохиргоо → Ерөнхий → Тухай хэсгийг доош гүйлгэвэл eSIM бүрийн ICCID гарна. Android дээр Тохиргоо → Утасны тухай → SIM төлөв.</p>
+<div id="uout"></div>
+</div>
+</div></section>
+
 <section id="asuult"><div class="w">
 <h2>Түгээмэл асуулт</h2>
 <div class="faq">
 <details><summary>Хятадаар дамжихад тусдаа сим авах уу?</summary><p>Тийм, гэхдээ ганц л удаа. Транзит eSIM (Хятад, Хонконг, Макао, 30 хоног) нэг удаа суулгахад очих, буцах хоёр замд хоёуланд нь ажиллана. Очих улсдаа өөр eSIM хэрэгтэй. Хоёуланг нь транзит багцаар хамт авбал хямд.</p></details>
 <details><summary>Яагаад ийм хямд байгаа юм бэ?</summary><p>Бид дэлхийн бөөний нийлүүлэгчээс шууд авч, дэлгүүр, апп, зуучлалын зардалгүй Messenger-ээр зардаг.</p></details>
+<details><summary>Роуминг, eSIM хоёр юугаараа ялгаатай вэ?</summary><p>Роуминг бол Монгол SIM-ээ гадаадад үнэтэй хэрэглэх. eSIM бол очсон улсынхаа интернэтийг хямд авах. 20GB орчим датаг роумингаар авахад манайхаас 2 дахин үнэтэй гардаг. Үнэнээ хэлэхэд Монгол дахь гэрийнхээ датанаас манайх үнэтэй, гэхдээ гадаадад роумингаас хамаагүй хямд.</p></details>
+<details><summary>Гадаадад утсаа яаж тохируулах вэ?</summary><p>Монгол SIM-ээ асаалттай үлдээж болно, банкны код зэрэг мессеж ирнэ. Харин <b>Монгол SIM-ийн Data Roaming-ийг унтраана</b>, <b>eSIM-ийн Data Roaming-ийг асаана</b>. Монгол дугаараараа ярих, дуудлага авахад өндөр төлбөр гарч болзошгүй тул Messenger-ээр ярьсан нь дээр.</p></details>
 <details><summary>VPN хэрэгтэй юу?</summary><p>Хэрэггүй. Манай Хятадын багцууд интернэтийг Хонконгоор дамжуулдаг тул Facebook, Messenger, Google, Instagram шууд ажиллана. Бусад улсад эдгээрийг хаадаггүй тул VPN хаана ч хэрэггүй.</p></details>
 <details><summary>Өөр улс руу явах гэж байна</summary><p>Солонгос, Япон, Вьетнам, Сингапур, Малайз, Турк, Европ, Америк зэрэг 150 улсын eSIM бий. Хаашаа, хэдэн хоног явахаа Messenger-ээр бичээрэй, үнийг нь шууд хэлнэ.</p></details>
 <details><summary>Дата дуусвал яах вэ?</summary><p>Messenger-ээр бичээрэй. Одоо байгаа eSIM дээр тань нэмэлт дата цэнэглэнэ. Шинэ QR суулгах шаардлагагүй.</p></details>
@@ -339,5 +359,31 @@ if(id&&/^[0-9a-f]{8,20}$/.test(id))status(id);
 }
 </script>
 
+<script>
+{
+const GS="https://script.google.com/macros/s/AKfycbwUML0QL_ioB1rogG1P9w-USui5-_xG8cvKplQ9eFCK7lmxdO-KzzC8V7UAV9KEISx4/exec";
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function jp(params){return new Promise((res,rej)=>{const cb="u"+Math.random().toString(36).slice(2);const s=document.createElement("script");
+ const t=setTimeout(()=>{delete window[cb];s.remove();rej(new Error("timeout"))},25000);
+ window[cb]=d=>{clearTimeout(t);delete window[cb];s.remove();res(d)};s.onerror=()=>{clearTimeout(t);delete window[cb];rej(new Error("net"))};
+ s.src=GS+"?"+new URLSearchParams({...params,cb});document.body.appendChild(s)})}
+const out=document.getElementById("uout"),inp=document.getElementById("ukey");
+function keyOf(v){v=String(v||"").trim();const m=v.match(/[?&]k=([0-9A-Za-z]+)/);return (m?m[1]:v).replace(/[^0-9A-Za-z]/g,"")}
+async function check(k){
+ if(k.length<18){out.innerHTML='<p class="hint">ICCID ихэвчлэн 19–20 оронтой тоо байдаг. Холбоосоо бүтнээр нь хуулж оруулна уу.</p>';return}
+ out.innerHTML='<p class="hint">Шалгаж байна…</p>';
+ try{const u=await jp({k});
+  if(!u.ok){out.innerHTML='<p class="hint">Олдсонгүй. Дугаараа шалгаад дахин оролдох, эсвэл Messenger-ээр бичнэ үү.</p>';return}
+  const tot=u.total/1073741824,used=u.used/1073741824,left=Math.max(tot-used,0),pc=tot?Math.min(100,Math.round(used/tot*100)):0;
+  const st={"GOT_RESOURCE":"Суулгаагүй байна","IN_USE":"Ашиглаж байна","USED_UP":"Дата дууссан","USED_EXPIRED":"Хугацаа дууссан","UNUSED_EXPIRED":"Хугацаа дууссан","CANCEL":"Цуцлагдсан"}[u.status]||"";
+  out.innerHTML='<div class="ucard"><p>'+esc(u.plan)+(st?' · <b>'+esc(st)+'</b>':'')+'</p><div class="big">'+left.toFixed(2)+' GB үлдсэн</div><div class="ubar"><i style="width:'+pc+'%"></i></div><p class="hint">Хэрэглэсэн '+used.toFixed(2)+' / '+tot.toFixed(0)+' GB ('+pc+'%)'+(u.exp?' · Дуусах: '+esc(String(u.exp).slice(0,10)):'')+'. Мэдээлэл хэдэн минутын хоцролттой шинэчлэгддэг.</p><p class="hint">Дата нэмж авах бол <a href="https://m.me/1533797819818314">Messenger-ээр бичээрэй</a>.</p></div>';
+ }catch(e){out.innerHTML='<p class="hint">Түр шалгаж чадсангүй. Хэсэг хүлээгээд дахин оролдоно уу.</p>'}
+}
+document.getElementById("ugo").onclick=()=>check(keyOf(inp.value));
+inp.addEventListener("keydown",e=>{if(e.key==="Enter")check(keyOf(inp.value))});
+const k=new URLSearchParams(location.search).get("k");
+if(k){inp.value=k;check(keyOf(k));document.getElementById("uldegdel").scrollIntoView()}
+}
+</script>
 </body>
 </html>
