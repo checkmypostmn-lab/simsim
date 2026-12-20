@@ -58,7 +58,7 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px}
 </style>
 <header><div class="w">
 <a class="brand" href="#"><img src="img/logo.svg" alt="">СимСим</a>
-<nav><a href="#transit">Транзит багц</a><a href="#une">Үнэ</a><a href="#alham">Яаж авах вэ</a><a href="#asuult">Асуулт</a></nav>
+<nav><a href="#transit">Транзит багц</a><a href="#une">Үнэ</a><a href="#alham">Яаж авах вэ</a><a href="#data">Дата шалгах</a><a href="#asuult">Асуулт</a></nav>
 <a class="btn" href="https://m.me/1533797819818314">Захиалах</a>
 </div></header>
 
@@ -173,6 +173,38 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px}
 <li><b>Утсандаа суулгана</b><span>Явахаасаа өмнө Wi-Fi-тай газар суулгана. Хугацаа нь очоод холбогдсон өдрөөс л эхэлнэ.</span></li>
 </ol>
 <div class="callout"><b>Утас тань eSIM дэмждэг үү?</b> Залгах хэсэгт <b>*#06#</b> гэж бичээд EID гэсэн дугаар гарвал дэмждэг. iPhone XS болон түүнээс хойшхи загварууд дэмждэг.</div>
+</div></section>
+
+<style>
+#data{background:var(--note)}
+.chk-card{background:var(--raised);border-radius:var(--r);padding:24px;max-width:640px;margin-top:22px;box-shadow:0 2px 0 var(--line)}
+.chk-card label{display:block;font-weight:700;margin-bottom:8px}
+.chk-row{display:flex;gap:10px;flex-wrap:wrap}
+.chk-row input{flex:1 1 260px;font:inherit;padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+.chk-row .btn{border:0;cursor:pointer}
+.chk-help{margin-top:12px;font-size:15px;line-height:22px;color:var(--muted)}
+#dres{margin-top:18px}
+#dres .big{font:900 28px/34px var(--round);color:var(--action)}
+#dres .err{color:#a8321e}
+[data-theme=dark] #dres .err{color:#ff9b85}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:880px;margin-top:22px}
+.ways div{background:var(--raised);border-radius:22px;padding:18px 20px;box-shadow:0 2px 0 var(--line);font-size:16px;line-height:24px}
+.ways b{display:block;font-family:var(--round);font-weight:900;margin-bottom:4px}
+@media (max-width:767px){.ways{grid-template-columns:1fr}.chk-row .btn{width:100%}}
+</style>
+<section id="data"><div class="w">
+<h2>Үлдсэн датагаа шалгах</h2>
+<p class="lead">Хэдэн GB үлдсэн, хэзээ дуусахаа хүссэн үедээ өөрөө харна. Бидэнд бичих шаардлагагүй.</p>
+<div class="chk-card">
+<label for="dq">eSIM-ийн ICCID дугаар эсвэл захиалгын холбоос</label>
+<div class="chk-row"><input id="dq" type="text" inputmode="text" autocomplete="off" placeholder="89…" maxlength="200"><button class="btn" type="button" id="dgo">Шалгах</button></div>
+<p class="chk-help">ICCID-г олох: iPhone дээр Тохиргоо → Ерөнхий → Тухай (About) → доош гүйлгээд eSIM хэсгийн ICCID. Android дээр Тохиргоо → Утасны тухай → SIM-ийн төлөв. Тоог удаан дараад хуулж болно.</p>
+<div id="dres" aria-live="polite"></div>
+</div>
+<div class="ways">
+<div><b>Суулгах холбоосоороо</b>QR-тай хамт ирсэн холбоосоо нээгээд <b style="display:inline">Check Usage</b> дарахад үлдэгдэл гарна.</div>
+<div><b>Утасныхаа тохиргооноос</b>Тохиргоо → Cellular (Mobile data) хэсэгт eSIM тус бүрийн хэрэглэсэн дата харагдана.</div>
+</div>
 </div></section>
 
 <style>
@@ -334,6 +366,34 @@ async function status(id){
   if(!(await load())){const t=setInterval(async()=>{if(await load())clearInterval(t)},20000)}
   sec.scrollIntoView();
 }
+const dq=document.getElementById("dq"),dgo=document.getElementById("dgo"),dres=document.getElementById("dres");
+function gb(b){return (b/1073741824).toFixed(2).replace(/\.?0+$/,"")}
+async function check(){
+  const v=(dq.value||"").trim();dres.innerHTML="";
+  const m=v.match(/[?&]o=([0-9a-f]{8,20})/i),digits=v.replace(/[\s-]/g,"");
+  if(m||(/^[0-9a-f]{8,20}$/i.test(v)&&!/^\d{18,22}$/.test(digits))){
+    const oid=(m?m[1]:v).toLowerCase();
+    if(/^[0-9a-f]{8,20}$/.test(oid)){location.href=location.pathname+"?o="+oid;return}
+  }
+  if(!/^\d{18,22}$/.test(digits)){dres.innerHTML='<p class="err">ICCID нь 89-өөр эхэлсэн 19–20 оронтой тоо байдаг. Дахин шалгаад бичнэ үү.</p>';return}
+  try{localStorage.setItem("ss_iccid",digits)}catch(_){}
+  dgo.disabled=true;dgo.textContent="Шалгаж байна…";
+  try{const r=await jsonp({a:"usage",iccid:digits});
+    if(!r||!r.ok){dres.innerHTML=r&&r.error==="not_found"
+      ?'<p class="err">Энэ дугаартай eSIM олдсонгүй. Дугаараа шалгаад дахин оролдоорой.</p>'
+      :`<p class="err">Одоогоор шалгаж чадсангүй. <a href="${MSG}">Messenger-ээр</a> бичвэл бид шалгаад хэлнэ.</p>`;return}
+    const tot=+r.total||0,used=Math.max(0,+r.used||0),left=Math.max(0,tot-used),pc=tot?Math.min(100,Math.round(used/tot*100)):0;
+    let h="";
+    if(r.state==="new")h=`<p class="big">${gb(tot)} GB бүтэн байна</p><p>eSIM хараахан ашиглагдаагүй. Тухайн улсад анх холбогдсон өдрөөс хугацаа нь эхэлнэ.</p>`;
+    else if(r.state==="ended")h=`<p class="big">Хугацаа эсвэл дата дууссан</p><p>Нэмж авах бол <a href="${MSG}">Messenger-ээр</a> бичээрэй. Шинэ QR суулгах шаардлагагүй.</p>`;
+    else h=`<p class="big">${gb(left)} GB үлдсэн</p><p>${gb(used)} / ${gb(tot)} GB хэрэглэсэн (${pc}%)</p><div class="bar"><i style="width:${pc}%"></i></div>`+
+      (r.exp?`<p>Дуусах хугацаа: <b>${esc(String(r.exp).slice(0,10))}</b></p>`:"")+
+      (pc>=80?`<p>Дата дуусах дөхөж байна. Нэмж авах бол <a href="${MSG}">Messenger-ээр</a> бичээрэй.</p>`:"");
+    dres.innerHTML=h+'<p class="chk-help">Хэрэглээ 1 цаг орчим хоцорч шинэчлэгддэг.</p>';
+  }catch(e){dres.innerHTML=`<p class="err">Түр холбогдож чадсангүй. Хэсэг хүлээгээд дахин дарна уу.</p>`}
+  finally{dgo.disabled=false;dgo.textContent="Шалгах"}
+}
+if(dgo){dgo.onclick=check;dq.addEventListener("keydown",e=>{if(e.key==="Enter")check()});try{const s=localStorage.getItem("ss_iccid");if(s)dq.value=s}catch(_){}}
 const id=new URLSearchParams(location.search).get("o");
 if(id&&/^[0-9a-f]{8,20}$/.test(id))status(id);
 }
