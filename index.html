@@ -295,7 +295,9 @@ const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const dlg=document.getElementById("od"),box=document.getElementById("odin");
 function jsonp(params){return fetch(GS+"?"+new URLSearchParams(params),{credentials:"omit"}).then(r=>r.json());}
 window.SS_open=o=>open(o);
+function rid(){try{return [...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(_){return Date.now().toString(16)+Math.random().toString(16).slice(2,10)}}
 function open(o){
+  const req=rid();let sending=false;
   box.innerHTML=`<h3>Захиалах</h3><div class="sum">${esc(o.plan)}<br><b>${f(o.price)}</b></div>
   <label for="onm">Нэр</label><input id="onm" type="text" autocomplete="name" maxlength="60">
   <label for="oph">Утасны дугаар</label><input id="oph" type="tel" inputmode="numeric" maxlength="8" placeholder="99112233">
@@ -305,15 +307,16 @@ function open(o){
   dlg.showModal();
   document.getElementById("ocl").onclick=()=>dlg.close();
   document.getElementById("ogo").onclick=async()=>{
+    if(sending)return;
     const ph=document.getElementById("oph").value.replace(/\D/g,""),nm=document.getElementById("onm").value.trim(),er=document.getElementById("oer");
     if(ph.length!==8){er.textContent="8 оронтой утасны дугаараа бичнэ үү.";er.hidden=false;return}
     if(!document.getElementById("ock").checked){er.textContent="Утас тань eSIM дэмждэг эсэхийг шалгаад чагтална уу.";er.hidden=false;return}
-    const b=document.getElementById("ogo");b.disabled=true;b.textContent="Түр хүлээнэ үү…";
-    try{const r=await jsonp({a:"order",name:nm,phone:ph,plan:o.plan,price:o.price,dest:o.dest||"",specs:JSON.stringify(o.specs)});
+    const b=document.getElementById("ogo");sending=true;b.disabled=true;b.textContent="Түр хүлээнэ үү…";
+    try{const r=await jsonp({a:"order",rid:req,name:nm,phone:ph,plan:o.plan,price:o.price,dest:o.dest||"",specs:JSON.stringify(o.specs)});
       if(!r.ok)throw new Error(r.error);
       try{localStorage.setItem("ss_order",r.id)}catch(_){}
       pay(o,ph,r.id);
-    }catch(e){er.textContent="Захиалга илгээгдсэнгүй. Дахин оролдох эсвэл Messenger-ээр бичнэ үү.";er.hidden=false;b.disabled=false;b.textContent="Үргэлжлүүлэх"}
+    }catch(e){er.textContent="Захиалга илгээгдсэнгүй. Дахин оролдох эсвэл Messenger-ээр бичнэ үү.";er.hidden=false;sending=false;b.disabled=false;b.textContent="Үргэлжлүүлэх"}
   };
 }
 function pay(o,ph,id){
