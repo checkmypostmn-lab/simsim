@@ -347,7 +347,8 @@ async function status(id){
       if(r.status!=="sent"){el.innerHTML=`<h2>Төлбөр хүлээж байна</h2><p>${esc(r.plan)} · <b>${f(r.price)}</b></p>
         <img src="${QPAY}" alt="QPay QR" width="220" height="220"><p>Гүйлгээний утга дээр <b>${esc(r.phone)}</b> гэж бичнэ үү. Төлбөр орж ирмэгц eSIM-ийн QR код энд гарч ирнэ. Энэ хуудас өөрөө шинэчлэгдэнэ.</p>`;return false}
       el.innerHTML=`<h2>Таны eSIM бэлэн боллоо!</h2><p>${esc(r.plan)}</p>
-        <p><b>Одоо, Wi-Fi-тай газар суулгаарай.</b> Суулгахад хугацаа эхлэхгүй, тухайн улсад анх холбогдсон өдрөөс эхэлнэ. Тохиргоо → Cellular/Mobile data → Add eSIM → QR уншуулна. QR-ийг өөр утсаар уншуулах эсвэл доорх холбоосыг утсан дээрээ нээнэ. Суулгасан eSIM-ээ устгаж болохгүй.</p>`+
+        <p><b>Одоо, Wi-Fi-тай газар суулгаарай.</b> Суулгахад хугацаа эхлэхгүй, тухайн улсад анх холбогдсон өдрөөс эхэлнэ. Тохиргоо → Cellular/Mobile data → Add eSIM → QR уншуулна. QR-ийг өөр утсаар уншуулах эсвэл доорх холбоосыг утсан дээрээ нээнэ. Суулгасан eSIM-ээ устгаж болохгүй.</p>
+        <p style="background:var(--note);border-radius:16px;padding:12px 16px"><b>Очсон улсдаа заавал:</b> Тохиргоо → Cellular/Mobile data → энэ eSIM → <b>Data Roaming-ийг асаана</b>. Асаахгүй бол интернэт холбогдохгүй. Монгол SIM-ийнхээ Data Roaming-ийг унтраалттай байлгаарай, тэгвэл нэмэлт төлбөр гарахгүй.</p>`+
         r.esims.map(x=>{const u=x.usage;let us="";
           if(u&&u.total){const tot=u.total/1073741824,used=u.used/1073741824,pc=Math.min(100,Math.round(used/tot*100));
             us=`<p>Хэрэглээ: <b>${used.toFixed(2)} / ${tot.toFixed(0)} GB</b> (${pc}%)</p><div class="bar"><i style="width:${pc}%"></i></div>`+(u.exp?`<p>Дуусах хугацаа: ${esc(String(u.exp).slice(0,10))}</p>`:"")}
